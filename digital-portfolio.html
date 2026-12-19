@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Hitesh Aryan Acharya — Product Portfolio</title>
+<meta name="description" content="PM portfolio: IPO Quality Inspector, Google Cloud x MLB hackathon baseball tracker, and American Express wallet-fraud work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfcfd; --surface:#ffffff; --surface-2:#eef2f6; --ink:#0e1a2b; --muted:#526174;
+    --line:#dbe2ea; --accent:#1a4fd6; --accent-ink:#ffffff; --teal:#0b6e5d; --amber:#b45309;
+    --red:#b42318; --gold:#8a6d00; --shadow:0 18px 45px rgba(14,26,43,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b111d; --surface:#111a2a; --surface-2:#162235; --ink:#edf2f8; --muted:#a7b4c6;
+      --line:#26344a; --accent:#7aa2ff; --accent-ink:#0b111d; --teal:#4cc9b0; --amber:#f2b25c;
+      --red:#ff8a7a; --gold:#e5c15c; --shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--accent)}
+  button{min-height:40px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  /* Nav */
+  header.nav{
+    position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .brand{font-family:Archivo,sans-serif;font-weight:700;letter-spacing:-.02em;font-size:1.02rem;color:var(--ink);text-decoration:none;line-height:1.2;padding:10px 0}
+  .brand span{display:block;font-family:"Public Sans",sans-serif;font-weight:500;font-size:.78rem;color:var(--muted);letter-spacing:0}
+  nav.links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  nav.links a{
+    color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600;
+    padding:10px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  nav.links a:hover,nav.links a.active{color:var(--ink);background:var(--surface-2)}
+  /* Hero */
+  .hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:56px;align-items:start}
+  .kicker{font-size:.85rem;font-weight:700;color:var(--accent);margin:0 0 18px}
+  h1{
+    font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;
+    font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.04;margin:0 0 22px;
+  }
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{font-size:1.18rem;line-height:1.65;color:var(--muted);max-width:38em;margin:0 0 18px}
+  .lede strong{color:var(--ink)}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:999px;
+    font-weight:700;font-size:.96rem;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface);
+  }
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn:hover{transform:translateY(-1px)}
+  .fact-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .fact-panel h2{font-family:Archivo,sans-serif;font-size:.95rem;margin:0 0 16px;letter-spacing:-.01em}
+  .fact{padding:13px 0;border-top:1px solid var(--line)}
+  .fact:first-of-type{border-top:0;padding-top:0}
+  .fact dt{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .fact dd{margin:3px 0 0;font-weight:600;line-height:1.45}
+  .fact dd span{display:block;font-weight:400;color:var(--muted);font-size:.93rem}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .stat{padding:24px 22px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:0}
+  .stat b{font-family:Archivo,sans-serif;font-size:1.9rem;letter-spacing:-.03em;display:block;line-height:1.1}
+  .stat span{color:var(--muted);font-size:.9rem;line-height:1.45;display:block;margin-top:6px}
+  /* Sections */
+  section{padding:72px 0}
+  .section-head{max-width:44em;margin-bottom:40px}
+  .section-head h2{font-family:Archivo,sans-serif;font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+  .section-head p{color:var(--muted);margin:0;font-size:1.05rem}
+  /* Case studies */
+  .case{
+    background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    padding:clamp(26px,4.5vw,52px);margin-bottom:28px;box-shadow:var(--shadow);
+  }
+  .case-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+  .case-num{font-family:Archivo,sans-serif;font-weight:800;color:var(--accent);font-size:.95rem}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:.8rem;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+  .case h3{font-family:Archivo,sans-serif;font-size:clamp(1.7rem,3.6vw,2.45rem);letter-spacing:-.03em;line-height:1.12;margin:6px 0 14px;max-width:20em}
+  .case .standfirst{font-size:1.12rem;color:var(--muted);max-width:42em;margin:0 0 32px}
+  .case .standfirst strong{color:var(--ink)}
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .case-grid.wide-left{grid-template-columns:1.15fr .85fr}
+  h4{font-family:Archivo,sans-serif;font-size:.92rem;letter-spacing:.01em;margin:0 0 10px}
+  .case p{margin:0 0 14px;color:var(--muted)}
+  .case p strong{color:var(--ink)}
+  ul.tight{margin:0;padding:0;list-style:none}
+  ul.tight li{padding:10px 0 10px 26px;position:relative;color:var(--muted);border-top:1px solid var(--line)}
+  ul.tight li:first-child{border-top:0}
+  ul.tight li::before{content:"";position:absolute;left:2px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  ul.tight strong{color:var(--ink)}
+  .outcome{
+    margin-top:32px;padding:20px 22px;border-radius:14px;background:var(--surface-2);
+    display:flex;gap:16px;align-items:flex-start;
+  }
+  .outcome .mark{font-family:Archivo,sans-serif;font-weight:800;color:var(--teal);white-space:nowrap;padding-top:2px}
+  .outcome p{margin:0;color:var(--ink)}
+  /* IPO chart */
+  .chart{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .chart h4{margin-bottom:4px}
+  .chart .note{font-size:.86rem;color:var(--muted);margin:0 0 18px}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:12px;padding:7px 0;cursor:pointer;border-radius:8px;background:none;border:0;width:100%;text-align:left;font:inherit;color:inherit}
+  .bar-row:hover,.bar-row:focus-visible{background:color-mix(in srgb,var(--surface) 65%,transparent);outline:none}
+  .bar-row .name{font-weight:600;font-size:.93rem}
+  .track{height:14px;border-radius:999px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden}
+  .fill{height:100%;border-radius:999px;width:0;transition:width .9s ease}
+  .bar-row .score{font-family:Archivo,sans-serif;font-weight:800;text-align:right}
+  .chart-readout{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:.94rem;color:var(--muted);min-height:3.2em}
+  .chart-readout strong{color:var(--ink)}
+  .dims{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .dim{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+  .dim b{font-family:Archivo,sans-serif;display:block;margin-bottom:4px;font-size:.96rem}
+  .dim span{color:var(--muted);font-size:.9rem;line-height:1.5;display:block}
+  .modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  /* Flow diagram */
+  .flow{display:grid;gap:0}
+  .flow-step{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:20px 22px;position:relative;
+  }
+  .flow-step + .flow-step{margin-top:34px}
+  .flow-step + .flow-step::before{
+    content:"↓";position:absolute;top:-30px;left:28px;color:var(--accent);font-weight:800;font-size:1.1rem;
+  }
+  .flow-step b{font-family:Archivo,sans-serif;display:block;margin-bottom:4px}
+  .flow-step span{color:var(--muted);font-size:.95rem}
+  .flow-step.highlight{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .flow-step.highlight span{color:color-mix(in srgb,var(--accent-ink) 82%,transparent)}
+  /* Threshold demo */
+  .demo{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .demo h4{margin-bottom:4px}
+  .demo .note{font-size:.86rem;color:var(--muted);margin:0 0 20px}
+  .demo label{font-weight:700;font-size:.92rem;display:flex;justify-content:space-between;gap:12px}
+  .demo label output{color:var(--accent);font-family:Archivo,sans-serif}
+  input[type=range]{width:100%;min-height:44px;accent-color:var(--accent);cursor:pointer}
+  .scale{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:-4px}
+  .meters{margin-top:20px;display:grid;gap:16px}
+  .meter span{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;margin-bottom:6px}
+  .meter span em{font-style:normal;color:var(--muted);font-weight:500}
+  .meter .track{height:12px}
+  .meter .fill{transition:width .25s ease}
+  .demo-read{margin:18px 0 0;font-size:.94rem;color:var(--muted)}
+  .figures{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .figure{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface)}
+  .figure b{font-family:Archivo,sans-serif;font-size:1.65rem;letter-spacing:-.03em;display:block;line-height:1.1}
+  .figure span{color:var(--muted);font-size:.9rem;line-height:1.45;display:block;margin-top:5px}
+  /* Principles */
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .principle{border-top:3px solid var(--accent);padding-top:20px}
+  .principle:nth-child(2){border-top-color:var(--teal)}
+  .principle:nth-child(3){border-top-color:var(--amber)}
+  .principle h3{font-family:Archivo,sans-serif;font-size:1.18rem;letter-spacing:-.02em;margin:0 0 10px;line-height:1.3}
+  .principle p{color:var(--muted);margin:0}
+  /* Recognition */
+  .rec-list{border-top:1px solid var(--line)}
+  .rec{
+    display:grid;grid-template-columns:170px 1fr;gap:28px;padding:26px 4px;border-bottom:1px solid var(--line);align-items:start;
+  }
+  .rec .kind{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);padding-top:5px}
+  .rec h3{font-family:Archivo,sans-serif;font-size:1.22rem;letter-spacing:-.02em;margin:0 0 6px;line-height:1.3}
+  .rec p{margin:0;color:var(--muted);max-width:46em}
+  /* Timeline */
+  .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .tl{border-top:1px solid var(--line);padding-top:18px;position:relative}
+  .tl::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .tl .when{font-size:.85rem;font-weight:700;color:var(--muted)}
+  .tl h3{font-family:Archivo,sans-serif;font-size:1.08rem;margin:6px 0 6px;line-height:1.3;letter-spacing:-.01em}
+  .tl p{margin:0;color:var(--muted);font-size:.95rem}
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:64px 0 72px}
+  .foot-grid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;align-items:flex-start}
+  footer .closing{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.25;letter-spacing:-.02em;max-width:22em;margin:0}
+  footer .small{color:var(--muted);font-size:.92rem;margin-top:18px}
+  /* Sections are always visible; no reveal-gated opacity. */
+  .reveal{opacity:1}
+  /* Mobile */
+  @media (max-width:900px){
+    .hero-grid,.case-grid,.case-grid.wide-left{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(3){border-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .principles{grid-template-columns:1fr}
+    .timeline{grid-template-columns:1fr 1fr}
+    .rec{grid-template-columns:1fr;gap:6px}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .hero{padding:44px 0 40px}
+    section{padding:52px 0}
+    nav.links a{padding:10px 7px;font-size:.84rem}
+    nav.links a[href="#approach"]{display:none}
+    .brand{font-size:.94rem;max-width:9.5em}
+    .brand span{display:none}
+    .dims,.figures{grid-template-columns:1fr}
+    .timeline{grid-template-columns:1fr}
+    .bar-row{grid-template-columns:96px 1fr 38px;gap:9px}
+    .outcome{flex-direction:column;gap:6px}
+  }
+  @media print{
+    header.nav,.hero-actions{display:none}
+    body{background:#fff;color:#000}
+    .case,.fact-panel{box-shadow:none;break-inside:avoid}
+    section{padding:36px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Hitesh Aryan Acharya<span>“Richie” · Kellogg MBA, Class of June 2028</span></a>
+    <nav class="links" aria-label="Portfolio sections">
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#recognition">Recognition</a>
+      <a href="#background">Background</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">Product management portfolio</p>
+          <h1>“In one word,<br>I’m a <em>teacher</em>.”</h1>
+          <p class="lede">I enjoy understanding <strong>where someone is getting stuck</strong> — and explaining the same idea differently, depending on who is sitting in front of me. That instinct ran through four years building fraud-risk products at American Express, and it is why I came to Kellogg: <strong>to move from building parts of products to owning them.</strong></p>
+          <p class="lede">Three pieces of work show how I build: a live tool that scores IPO quality, a hackathon product for baseball fans, and fraud infrastructure at serious scale.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#work">See the work ↓</a>
+            <a class="btn" href="https://hitesharyan.github.io/IPO-Quality-Inspector/" target="_blank" rel="noopener">Try the IPO Quality Inspector ↗</a>
+          </div>
+        </div>
+        <aside class="fact-panel" aria-label="At a glance">
+          <h2>At a glance</h2>
+          <dl style="margin:0">
+            <div class="fact"><dt>Now</dt><dd>Kellogg School of Management<span>MBA candidate, Class of June 2028</span></dd></div>
+            <div class="fact"><dt>Before Kellogg</dt><dd>American Express, Gurugram<span>Fraud-risk products / data strategy, 2022–2026</span></dd></div>
+            <div class="fact"><dt>Summer 2026</dt><dd>Zetheta Algorithms<span>Pre-MBA investment analyst internship</span></dd></div>
+            <div class="fact"><dt>Education</dt><dd>BITS Pilani, 2018–2022<span>Electronics &amp; Communication, Data Science minor</span></dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="stats" aria-label="Headline figures">
+        <div class="stat"><b>$4B+</b><span>a day handled by the Amex authorisation platform my fraud products ran on</span></div>
+        <div class="stat"><b>Top 15</b><span>of 7,600+ participants worldwide, Google Cloud × MLB Hackathon</span></div>
+        <div class="stat"><b>6 IPOs</b><span>backtested in the IPO Quality Inspector, from primary documents only</span></div>
+        <div class="stat"><b>4 years</b><span>in fraud-risk products and data strategy at American Express</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Work -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Selected work</h2>
+        <p>Each project below is told the same way: the problem, what I built, the judgement calls inside it, and what came of it.</p>
+      </div>
+
+      <!-- 01 IPO -->
+      <article class="case reveal" aria-labelledby="ipo-title">
+        <div class="case-top">
+          <span class="case-num">01 — LIVE PRODUCT</span>
+          <div class="tags"><span class="tag">Zetheta Algorithms · Summer 2026</span><span class="tag">Fintech</span><span class="tag">Gamified learning</span></div>
+        </div>
+        <h3 id="ipo-title">IPO Quality Inspector: teaching investors to read an IPO properly</h3>
+        <p class="standfirst">Most IPO commentary arrives after the listing, when it is too late to act on. I built a <strong>gamified pre-IPO financial-quality scoring platform</strong> that turns the hard work — reading the filings — into a game people actually finish. It is live today as a public website.</p>
+
+        <div class="case-grid wide-left">
+          <div>
+            <h4>The framework</h4>
+            <p>I developed a four-dimension quality framework, then built the product around it. Every company is scored out of 100 across the same four lenses, so users learn a repeatable way of judging — not a one-off verdict.</p>
+            <div class="dims">
+              <div class="dim"><b>Revenue Quality</b><span>Is the growth real, durable and honestly reported?</span></div>
+              <div class="dim"><b>Earnings &amp; Cash Flow Quality</b><span>Do profits turn into cash, or only into accounting?</span></div>
+              <div class="dim"><b>Balance Sheet Quality</b><span>Can the business fund itself without fragile borrowing?</span></div>
+              <div class="dim"><b>Governance Quality</b><span>Are incentives and disclosures aligned with new shareholders?</span></div>
+            </div>
+            <h4 style="margin-top:28px">How people play</h4>
+            <p>Different users get stuck in different places, so the product meets them differently — a guided path for learners, head-to-head play for friends, and open exploration for the curious.</p>
+            <div class="modes">
+              <span class="tag">Campaign — single-player</span>
+              <span class="tag">Arena — pass-and-play, 2–4 players</span>
+              <span class="tag">Sandbox — free play &amp; blind historical replay</span>
+              <span class="tag">Calibration lab</span>
+              <span class="tag">Free scorecard</span>
+              <span class="tag">XP, titles, badges &amp; profile</span>
+            </div>
+            <h4 style="margin-top:28px">Method</h4>
+            <p><strong>Primary documents only</strong> — the S-1 for WeWork, the DRHPs for Paytm and Zomato, and the audited financials inside them. If a claim could not be traced to a filing, it did not go in. The scores are <strong>backtested</strong> against landmark listings, never presented as live or prospective calls.</p>
+          </div>
+
+          <div>
+            <div class="chart" id="ipo-chart">
+              <h4>Backtested scores, out of 100</h4>
+              <p class="note">Six landmark IPOs, scored on the four-dimension framework. Select a company to read its score.</p>
+              <div id="bars"></div>
+              <p class="chart-readout" id="chart-readout" aria-live="polite"></p>
+            </div>
+            <div class="hero-actions" style="margin-top:18px">
+              <a class="btn primary" href="https://hitesharyan.github.io/IPO-Quality-Inspector/" target="_blank" rel="noopener">Open the live site ↗</a>
+              <a class="btn" href="https://github.com/HiteshAryan/IPO-Quality-Inspector" target="_blank" rel="noopener">View on GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="outcome">
+          <span class="mark">Outcome</span>
+          <p>A working, public product that makes filing-level analysis playable — and a framework whose backtested scores separate the famous failures (WeWork 26, Ola Electric 32) from the durable listings (Alibaba 81).</p>
+        </div>
+      </article>
+
+      <!-- 02 MLB -->
+      <article class="case reveal" aria-labelledby="mlb-title">
+        <div class="case-top">
+          <span class="case-num">02 — HACKATHON PRODUCT</span>
+          <div class="tags"><span class="tag">Google Cloud × MLB · Winter 2025</span><span class="tag">Gemini</span><span class="tag">Consumer AI</span></div>
+        </div>
+        <h3 id="mlb-title">A baseball tracker that explains the game to each fan, personally</h3>
+        <p class="standfirst">A live game produces more information than any fan can follow. With two teammates, I built a <strong>baseball tracker that uses Gemini to give fans personalised insights during a game</strong> — the right explanation, for the person watching, at the moment it matters.</p>
+
+        <div class="case-grid">
+          <div>
+            <h4>Why this problem</h4>
+            <p>It is the teacher instinct in product form. Two fans watching the same pitch are stuck in different places: one wants the tactical read, another is still learning why the infield shifted. A single broadcast explanation serves neither perfectly.</p>
+            <p>So instead of one more statistics feed, we built for <strong>personalised insight</strong> — Gemini interpreting the game for the individual fan, in real time, while the game is live.</p>
+            <h4 style="margin-top:24px">My part in it</h4>
+            <ul class="tight">
+              <li><strong>Built with two teammates</strong> under hackathon time pressure — scoping ruthlessly to a demo that worked end to end.</li>
+              <li><strong>Framed the product around the fan’s question</strong>, not the data available: what does this person need explained right now?</li>
+              <li><strong>Used Gemini as the explainer</strong>, so the same game could be told differently to different fans.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="flow" aria-label="How the tracker works">
+              <div class="flow-step"><b>The live game</b><span>Play unfolds faster than any fan can interpret it alone.</span></div>
+              <div class="flow-step highlight"><b>Gemini interprets</b><span>The tracker uses Gemini to turn the game into insight shaped for the individual fan.</span></div>
+              <div class="flow-step"><b>A personalised insight</b><span>Each fan gets an explanation pitched to them, during the game — not a recap afterwards.</span></div>
+            </div>
+            <div class="figures">
+              <div class="figure"><b>Top 15</b><span>finish at the Google Cloud × MLB Hackathon</span></div>
+              <div class="figure"><b>7,600+</b><span>participants worldwide in the field we placed against</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outcome">
+          <span class="mark">Outcome</span>
+          <p>Top 15 of 7,600+ participants worldwide — proof that a sharply framed user problem, built quickly with a small team, can stand out in a very large field.</p>
+        </div>
+      </article>
+
+      <!-- 03 Amex -->
+      <article class="case reveal" aria-labelledby="amex-title">
+        <div class="case-top">
+          <span class="case-num">03 — AT SCALE</span>
+          <div class="tags"><span class="tag">American Express · 2022–2026</span><span class="tag">Fraud-risk products</span><span class="tag">Data strategy</span></div>
+        </div>
+        <h3 id="amex-title">Wallet-fraud infrastructure on a platform handling over $4B a day</h3>
+        <p class="standfirst">For four years I worked on fraud-risk products on an authorisation platform handling <strong>over $4B a day</strong> — where every decision is a trade-off between fraud caught and good customers turned away, and getting it wrong is measured in real money and real people declined at the till.</p>
+
+        <div class="case-grid wide-left">
+          <div>
+            <h4>The cloud platform</h4>
+            <p>The wallet-fraud work centred on <strong>Amex’s first cloud-native fraud platform</strong>. My role was precise: I <strong>built the fraud-savings projection behind the business case</strong> — the analysis that sized what the platform would save.</p>
+            <div class="figures" style="margin:18px 0 26px">
+              <div class="figure"><b>$2M</b><span>investment in the platform</span></div>
+              <div class="figure"><b>$4M+ / year</b><span>projected loss reduction in my fraud-savings projection</span></div>
+            </div>
+            <h4>Aligning the room</h4>
+            <p>On the wallet-fraud project, our strategy and engineering teams had different priorities. One part of the job I really enjoyed was <strong>helping each side understand the other’s concerns</strong> so we could agree on what to build. That translation work — the teacher instinct again — is what turned competing priorities into a single buildable plan.</p>
+            <h4 style="margin-top:24px">Leading people</h4>
+            <ul class="tight">
+              <li><strong>Ran the fraud-risk team</strong> through my manager’s eight-month maternity leave, with no interim appointed.</li>
+              <li><strong>Mentored a struggling intern</strong> who grew confident, contributed his own ideas, and later received a full-time offer — one of my favourite memories from Amex.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="demo">
+              <h4>The judgement at the centre of the job</h4>
+              <p class="note">My fraud models were judged on recall and ROC AUC, and I built threshold tables trading off fraud caught against good customers declined. Move the dial to feel the trade-off. Conceptual illustration — not Amex data.</p>
+              <label for="threshold">Decision threshold <output id="threshold-out" for="threshold">Balanced</output></label>
+              <input type="range" id="threshold" min="0" max="100" value="50" aria-describedby="demo-read">
+              <div class="scale"><span>Loose — approve more</span><span>Strict — decline more</span></div>
+              <div class="meters">
+                <div class="meter">
+                  <span>Fraud caught <em id="fraud-label">more of it stopped</em></span>
+                  <div class="track"><div class="fill" id="fraud-fill" style="background:var(--teal)"></div></div>
+                </div>
+                <div class="meter">
+                  <span>Good customers declined <em id="good-label">some turned away</em></span>
+                  <div class="track"><div class="fill" id="good-fill" style="background:var(--red)"></div></div>
+                </div>
+              </div>
+              <p class="demo-read" id="demo-read" aria-live="polite"></p>
+            </div>
+            <p style="margin-top:18px;font-size:.95rem">There is no setting that wins on both sides. The product work is choosing where to sit on that dial — and being able to defend the choice to strategy, engineering and the customer.</p>
+          </div>
+        </div>
+
+        <div class="outcome">
+          <span class="mark">Outcome</span>
+          <p>The savings projection behind Amex’s first cloud-native fraud platform: a $2M investment against $4M+ a year in projected loss reduction — plus four years of learning how product decisions behave when the volume is enormous and the trade-offs are explicit.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section id="approach" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>How I work</h2>
+        <p>The same three habits show up in a hackathon, a filing-reading game and a fraud platform.</p>
+      </div>
+      <div class="principles">
+        <div class="principle reveal">
+          <h3>Start where the person is stuck</h3>
+          <p>Teaching third and fourth graders, then maths at Diksha School, taught me to explain the same idea differently depending on who is in front of me. In products, that means designing for the user’s actual confusion — a fan mid-game, an investor facing a dense filing — not for the data we happen to have.</p>
+        </div>
+        <div class="principle reveal">
+          <h3>Make trade-offs explicit</h3>
+          <p>Fraud thresholds forced every decision into the open: fraud caught on one side, good customers declined on the other, judged on recall and ROC AUC. I bring that discipline everywhere — name both sides of the dial, then choose deliberately.</p>
+        </div>
+        <div class="principle reveal">
+          <h3>Go to the primary source</h3>
+          <p>The IPO scores came from S-1s, DRHPs and the audited financials inside them — nothing second-hand. Whether it is a filing or a user’s behaviour, I would rather read the original than inherit someone else’s summary.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recognition -->
+  <section id="recognition" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Certificates &amp; Recognition</h2>
+        <p>Scholarships, publication and awards — each labelled for what it is.</p>
+      </div>
+      <div class="rec-list">
+        <div class="rec reveal">
+          <div class="kind">Scholarship</div>
+          <div>
+            <h3>JNTE Scholarship — Kellogg School of Management</h3>
+            <p>Awarded to 100 nationwide for academic excellence and leadership.</p>
+          </div>
+        </div>
+        <div class="rec reveal">
+          <div class="kind">Hackathon</div>
+          <div>
+            <h3>Google Cloud × MLB Hackathon, Winter 2025</h3>
+            <p>Top 15 of 7,600+ participants worldwide, for the Gemini-powered baseball tracker built with two teammates.</p>
+          </div>
+        </div>
+        <div class="rec reveal">
+          <div class="kind">Award</div>
+          <div>
+            <h3>Credit &amp; Fraud Risk “Innovation in Practice” — American Express</h3>
+            <p>For automating a trade reconciliation model.</p>
+          </div>
+        </div>
+        <div class="rec reveal">
+          <div class="kind">Publication</div>
+          <div>
+            <h3>Published research in the IEEE Sensors Journal</h3>
+            <p>Wearable piezoelectric sensor prototype, published while President of the IEEE Student Chapter at BITS Pilani.</p>
+          </div>
+        </div>
+        <div class="rec reveal">
+          <div class="kind">Music</div>
+          <div>
+            <h3>Trinity College London — Drums, Level 5</h3>
+            <p>Outside work: graded drums to Level 5 with Trinity College London.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Background -->
+  <section id="background">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Background</h2>
+        <p>Engineering first, then fraud-risk products at scale, now Kellogg — each step closer to owning the whole product.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl reveal">
+          <span class="when">2018–2022</span>
+          <h3>BITS Pilani</h3>
+          <p>Electronics &amp; Communication with a Data Science minor. President of the IEEE Student Chapter; taught third and fourth graders, and later maths at Diksha School.</p>
+        </div>
+        <div class="tl reveal">
+          <span class="when">2022–2026</span>
+          <h3>American Express, Gurugram</h3>
+          <p>Four years in fraud-risk products and data strategy on an authorisation platform handling over $4B a day, including the wallet-fraud and cloud platform work above.</p>
+        </div>
+        <div class="tl reveal">
+          <span class="when">Summer 2026</span>
+          <h3>Zetheta Algorithms</h3>
+          <p>Pre-MBA investment analyst internship — where the IPO Quality Inspector framework and product were built.</p>
+        </div>
+        <div class="tl reveal">
+          <span class="when">Class of June 2028</span>
+          <h3>Kellogg School of Management</h3>
+          <p>MBA candidate, on a JNTE Scholarship. Here to move from building parts of products to owning them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <p class="closing">I enjoy understanding where someone is getting stuck — and building with a team that can help them.</p>
+      <p class="small">Hitesh Aryan Acharya (“Richie”) · Kellogg MBA candidate, Class of June 2028</p>
+    </div>
+    <div class="hero-actions" style="margin-top:6px">
+      <a class="btn primary" href="https://hitesharyan.github.io/IPO-Quality-Inspector/" target="_blank" rel="noopener">IPO Quality Inspector ↗</a>
+      <a class="btn" href="https://github.com/HiteshAryan/IPO-Quality-Inspector" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Reveal on scroll */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* Active nav link */
+  var navLinks = document.querySelectorAll("nav.links a");
+  var sections = ["work","approach","recognition","background"].map(function(id){ return document.getElementById(id); });
+  if ("IntersectionObserver" in window) {
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          navLinks.forEach(function(a){
+            a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
+          });
+        }
+      });
+    }, {rootMargin: "-40% 0px -55% 0px"});
+    sections.forEach(function(s){ if (s) navIo.observe(s); });
+  }
+
+  /* IPO backtested scores */
+  var companies = [
+    {name:"WeWork", score:26, note:"the framework’s lowest backtested score — the filings told the story before the listing did."},
+    {name:"Ola Electric", score:32, note:"near the bottom of the set on backtested quality."},
+    {name:"Paytm", score:43, note:"below the midpoint; scored from its DRHP and the audited financials inside it."},
+    {name:"Zomato", score:67, note:"comfortably above the midpoint; scored from its DRHP and the audited financials inside it."},
+    {name:"Jio Platforms", score:69, note:"second-highest of the six backtested companies."},
+    {name:"Alibaba", score:81, note:"the highest backtested score in the set."}
+  ];
+  function colour(score){
+    if (score < 40) return "var(--red)";
+    if (score < 60) return "var(--amber)";
+    return "var(--teal)";
+  }
+  var barsEl = document.getElementById("bars");
+  var readout = document.getElementById("chart-readout");
+  function showReadout(c){
+    readout.innerHTML = "<strong>" + c.name + " — " + c.score + "/100.</strong> Backtested: " + c.note;
+  }
+  companies.forEach(function(c, i){
+    var row = document.createElement("button");
+    row.type = "button";
+    row.className = "bar-row";
+    row.setAttribute("aria-label", c.name + ", backtested score " + c.score + " out of 100");
+    row.innerHTML = '<span class="name">' + c.name + '</span>' +
+      '<span class="track"><span class="fill" style="background:' + colour(c.score) + ';display:block"></span></span>' +
+      '<span class="score">' + c.score + '</span>';
+    row.addEventListener("click", function(){ showReadout(c); });
+    row.addEventListener("mouseenter", function(){ showReadout(c); });
+    row.addEventListener("focus", function(){ showReadout(c); });
+    barsEl.appendChild(row);
+    var fill = row.querySelector(".fill");
+    if (reduced) { fill.style.width = c.score + "%"; }
+    else { setTimeout(function(){ fill.style.width = c.score + "%"; }, 150 + i * 110); }
+  });
+  showReadout(companies[0]);
+
+  /* Threshold trade-off demo (conceptual) */
+  var slider = document.getElementById("threshold");
+  var out = document.getElementById("threshold-out");
+  var fraudFill = document.getElementById("fraud-fill");
+  var goodFill = document.getElementById("good-fill");
+  var fraudLabel = document.getElementById("fraud-label");
+  var goodLabel = document.getElementById("good-label");
+  var demoRead = document.getElementById("demo-read");
+  function updateThreshold(){
+    var v = Number(slider.value); /* 0 loose -> 100 strict */
+    var fraud = Math.round(18 + v * 0.78);        /* rises with strictness */
+    var good  = Math.round(3 + Math.pow(v/100, 2) * 82); /* rises faster at the strict end */
+    fraudFill.style.width = fraud + "%";
+    goodFill.style.width = good + "%";
+    if (v < 30) {
+      out.textContent = "Loose";
+      fraudLabel.textContent = "much of it slips through";
+      goodLabel.textContent = "almost none turned away";
+      demoRead.textContent = "Loose: customers sail through, but so does fraud. Losses land on the platform — and eventually on everyone’s prices.";
+    } else if (v < 65) {
+      out.textContent = "Balanced";
+      fraudLabel.textContent = "more of it stopped";
+      goodLabel.textContent = "some turned away";
+      demoRead.textContent = "Balanced: most fraud is caught while most good customers still get through. Finding this point — per segment, per market — is the product work.";
+    } else {
+      out.textContent = "Strict";
+      fraudLabel.textContent = "nearly all of it stopped";
+      goodLabel.textContent = "many turned away";
+      demoRead.textContent = "Strict: fraud is nearly eliminated, but good customers are declined at the till. You have traded a fraud problem for a trust problem.";
+    }
+  }
+  slider.addEventListener("input", updateThreshold);
+  updateThreshold();
+})();
+</script>
+</body>
+</html>
